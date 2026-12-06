@@ -1,0 +1,11 @@
+# Mount the message-shape guard in a profile.
+#
+# The guard shadows Session.append on every live session and judges each
+# message-carrying payload against the rule the restore path already enforces.
+# `repair` (the default) fills an omitted identity so the row is storable AND
+# restorable; `reject` refuses the append at the producer's own call site;
+# `observe` counts without changing anything.
+- name: '@argszero/dsh-message-shape-guard'
+  config:
+    mode: repair
+    report: true
